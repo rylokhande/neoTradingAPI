@@ -1006,14 +1006,14 @@ function renderPositions(el) {
       }
       return r.quantity ? actBtn('protect', 'Set TP/SL') : '';
     } },
+    { key: 'a', label: '', html: (r) => acts(r.quantity ? actBtn('exit', 'Exit') : '', r.quantity ? actBtn('add', 'Add') : '', actBtn('chart', I('chart'))) },
     { key: 'book', label: 'Book profit', html: (r) => (r.quantity && DERIV_EXCH.has(r.exchange)
       ? `<div class="book-cell">${bookButtons(r, 'data-act="book" data-n')}</div>` : '') },
-    { key: 'a', label: '', html: (r) => acts(r.quantity ? actBtn('exit', 'Exit') : '', r.quantity ? actBtn('add', 'Add') : '', actBtn('chart', I('chart'))) },
   ];
   el.innerHTML = `<div class="view-head"><div><h1>Positions</h1><p>${rows.filter((r) => r.quantity).length} open · ${rows.filter((r) => !r.quantity).length} closed</p></div>
-    <div><div style="text-align:center" style="font-size:12px">Total Investment</div><div><div class="big num ${cls(total_investment)}">${inr(total_investment)}</div></div></div>
-    <div><div style="text-align:center" style="font-size:12px">Total P&amp;L</div><div class="big num ${cls(total)}">${inr(total)}</div></div></div>
-    ${!S.portfolioLoaded ? '<div class="table-wrap" style="padding:20px"><div class="skeleton"></div></div>'
+    <div><div style="text-align:center" style="font-size:10px">Total Investment</div><div><div class="num ${cls(total_investment)}">${inr(total_investment)}</div></div></div>
+    <div><div style="text-align:center" style="font-size:10px">Total P&amp;L</div><div class="num ${cls(total)}">${inr(total)}</div></div></div>
+    ${!S.portfolioLoaded ? '<div class="table-wrap" style="padding:10px"><div class="skeleton"></div></div>'
     : table('positions', cols, rows, {
       rowClass: (r) => (r.quantity ? '' : 'dim'),
       empty: emptyState('trend', 'No positions', '<div>Intraday and F&amp;O positions will appear here once your orders execute.</div>'),
